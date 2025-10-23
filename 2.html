@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - TechSolutions</title>
+    <link rel="stylesheet" href="2.css">
+</head>
+<body>
+    <div class="form-container">
+        <h2>🚀 Contacta con TechSolutions</h2>
+        <form id="contact-form" action="2.2.html" method="GET">
+            <div class="form-group">
+                <label for="nombre">Nombre:</label>
+                <input type="text" id="nombre" name="nombre" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Correo electrónico:</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="telefono">Número de teléfono (opcional):</label>
+                <input type="tel" id="telefono" name="telefono">
+            </div>
+            
+            <div class="form-group">
+                <label>Área de interés:</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-option">
+                        <input type="checkbox" id="soporte" name="interes" value="soporte">
+                        <label for="soporte">🛠️ Soporte técnico</label>
+                    </div>
+                    <div class="checkbox-option">
+                        <input type="checkbox" id="desarrollo" name="interes" value="desarrollo">
+                        <label for="desarrollo">💻 Desarrollo web</label>
+                    </div>
+                    <div class="checkbox-option">
+                        <input type="checkbox" id="redes" name="interes" value="redes">
+                        <label for="redes">🌐 Redes</label>
+                    </div>
+                    <div class="checkbox-option">
+                        <input type="checkbox" id="otro" name="interes" value="otro">
+                        <label for="otro">🔍 Otro</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="mensaje">Mensaje:</label>
+                <textarea id="mensaje" name="mensaje" rows="5" required placeholder="Describe tu consulta o proyecto..."></textarea>
+            </div>
+            
+            <button type="submit" class="btn-enviar">Enviar mensaje</button>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Registro Exitoso!</title>
+    <link rel="stylesheet" href="1.css">
+    <style>
+        .confirmation-container {
+            text-align: center;
+            padding: 40px;
+        }
+        
+        .success-icon {
+            font-size: 4em;
+            color: #2ecc71;
+            margin-bottom: 20px;
+        }
+        
+        .details-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 25px 0;
+            text-align: left;
+        }
+        
+        .detail-item {
+            margin: 10px 0;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .membership-benefits {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+        
+        .benefit-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .btn-back {
+            background-color: #3498db;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 6px;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <div class="confirmation-container">
+            <div class="success-icon">🎉</div>
+            <h2>¡Bienvenido al Gimnasio!</h2>
+            <p>Tu registro ha sido exitoso. ¡Estamos emocionados de tenerte con nosotros!</p>
+            
+            <div class="details-card">
+                <h3>Detalles de tu registro:</h3>
+                <div class="detail-item"><strong>Nombre:</strong> <span id="display-nombre"></span></div>
+                <div class="detail-item"><strong>Edad:</strong> <span id="display-edad"></span></div>
+                <div class="detail-item"><strong>Género:</strong> <span id="display-genero"></span></div>
+                <div class="detail-item"><strong>Plan seleccionado:</strong> <span id="display-plan"></span></div>
+                <div class="detail-item"><strong>Fecha de registro:</strong> <span id="display-fecha"></span></div>
+            </div>
+            
+            <h3>🎁 Beneficios de tu membresía:</h3>
+            <div class="membership-benefits">
+                <div class="benefit-card">
+                    <h4>💪 Acceso ilimitado</h4>
+                    <p>Usa todas las instalaciones las 24/7</p>
+                </div>
+                <div class="benefit-card">
+                    <h4>🏊‍♂️ Área de piscina</h4>
+                    <p>Acceso a piscina climatizada</p>
+                </div>
+                <div class="benefit-card">
+                    <h4>🧘‍♀️ Clases grupales</h4>
+                    <p>Yoga, spinning y más</p>
+                </div>
+                <div class="benefit-card">
+                    <h4>👥 Entrenador personal</h4>
+                    <p>Sesión gratuita mensual</p>
+                </div>
+            </div>
+            
+            <p><strong>📞 Tu código de socio: <span style="color: #e74c3c;">GYM-2024-<span id="display-codigo"></span></span></strong></p>
+            
+            <a href="1.html" class="btn-back">Hacer otra inscripción</a>
+        </div>
+    </div>
+
+    <script>
+        // Obtener parámetros de la URL
+        const urlParams = new URLSearchParams(window.location.search);
+        
+        // Mostrar datos del formulario
+        document.getElementById('display-nombre').textContent = urlParams.get('nombre') || 'No especificado';
+        document.getElementById('display-edad').textContent = urlParams.get('edad') || 'No especificado';
+        document.getElementById('display-genero').textContent = urlParams.get('genero') || 'No especificado';
+        document.getElementById('display-plan').textContent = urlParams.get('plan') || 'No especificado';
+        
+        // Generar fecha actual
+        const now = new Date();
+        document.getElementById('display-fecha').textContent = now.toLocaleDateString('es-ES');
+        
+        // Generar código aleatorio
+        document.getElementById('display-codigo').textContent = Math.floor(1000 + Math.random() * 9000);
+    </script>
+</body>
+</html>

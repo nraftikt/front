@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encuesta de Satisfacción - Hospital</title>
+    <link rel="stylesheet" href="5.css">
+</head>
+<body>
+    <div class="form-container">
+        <h2>🏥 Encuesta de Satisfacción</h2>
+        <form id="survey-form" action="5.5.html" method="GET">
+            <div class="form-group">
+                <label for="nombre">Nombre del paciente:</label>
+                <input type="text" id="nombre" name="nombre" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="departamento">Departamento visitado:</label>
+                <select id="departamento" name="departamento" required>
+                    <option value="">Seleccione un departamento</option>
+                    <option value="pediatria">👶 Pediatría</option>
+                    <option value="cirugia">🔪 Cirugía</option>
+                    <option value="traumatologia">🦴 Traumatología</option>
+                    <option value="cardiologia">❤️ Cardiología</option>
+                    <option value="ginecologia">🌸 Ginecología</option>
+                    <option value="odontologia">🦷 Odontología</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Nivel de satisfacción:</label>
+                <div class="satisfaction-options">
+                    <div class="satisfaction-option very-satisfied">
+                        <input type="radio" id="muy-satisfecho" name="satisfaccion" value="muy-satisfecho" required>
+                        <label for="muy-satisfecho">Muy satisfecho</label>
+                    </div>
+                    <div class="satisfaction-option satisfied">
+                        <input type="radio" id="satisfecho" name="satisfaccion" value="satisfecho">
+                        <label for="satisfecho">Satisfecho</label>
+                    </div>
+                    <div class="satisfaction-option regular">
+                        <input type="radio" id="regular" name="satisfaccion" value="regular">
+                        <label for="regular">Regular</label>
+                    </div>
+                    <div class="satisfaction-option unsatisfied">
+                        <input type="radio" id="insatisfecho" name="satisfaccion" value="insatisfecho">
+                        <label for="insatisfecho">Insatisfecho</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="comentarios">Comentarios:</label>
+                <textarea id="comentarios" name="comentarios" class="expandable-textarea" placeholder="Comparte tu experiencia, sugerencias o comentarios..."></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="recomendacion">¿Recomendaría nuestro hospital?</label>
+                <select id="recomendacion" name="recomendacion" required>
+                    <option value="">Seleccione una opción</option>
+                    <option value="si">Sí, definitivamente</option>
+                    <option value="probable">Probablemente</option>
+                    <option value="no-seguro">No estoy seguro</option>
+                    <option value="no">Probablemente no</option>
+                </select>
+            </div>
+            
+            <button type="submit" class="btn-enviar">Enviar encuesta</button>
+        </form>
+    </div>
+</body>
+</html>

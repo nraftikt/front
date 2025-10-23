@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bienvenido - Inicio de Sesión Exitoso</title>
+    <link rel="stylesheet" href="login.css">
+    <style>
+        .confirmation-container {
+            text-align: center;
+            padding: 40px;
+        }
+        
+        .success-icon {
+            font-size: 4em;
+            color: #6a11cb;
+            margin-bottom: 20px;
+        }
+        
+        .welcome-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+        
+        .user-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+        
+        .info-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+            margin: 25px 0;
+        }
+        
+        .action-btn {
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            color: white;
+            padding: 10px;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn-logout {
+            background-color: #e74c3c;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 6px;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-form">
+            <div class="confirmation-container">
+                <div class="success-icon">🎯</div>
+                <h2>¡Bienvenido de nuevo!</h2>
+                <p>Inicio de sesión exitoso</p>
+                
+                <div class="welcome-card">
+                    <h3>👋 Hola, <span id="display-usuario"></span>!</h3>
+                    <p>Último acceso: <span id="display-ultimo-acceso"></span></p>
+                </div>
+                
+                <div class="user-info">
+                    <div class="info-card">
+                        <h4>📊 Actividad</h4>
+                        <p>15 notificaciones</p>
+                    </div>
+                    <div class="info-card">
+                        <h4>💼 Proyectos</h4>
+                        <p>3 activos</p>
+                    </div>
+                    <div class="info-card">
+                        <h4>👥 Equipo</h4>
+                        <p>8 miembros</p>
+                    </div>
+                </div>
+                
+                <h3>🚀 Acciones rápidas:</h3>
+                <div class="quick-actions">
+                    <a href="#" class="action-btn">Perfil</a>
+                    <a href="#" class="action-btn">Mensajes</a>
+                    <a href="#" class="action-btn">Configuración</a>
+                    <a href="#" class="action-btn">Ayuda</a>
+                </div>
+                
+                <div class="security-notice">
+                    <p>🔒 Sesión iniciada desde: <strong id="display-dispositivo"></strong></p>
+                    <p>📍 Ubicación aproximada: <strong id="display-ubicacion"></strong></p>
+                </div>
+                
+                <a href="4.html" class="btn-logout">Cerrar sesión</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Obtener parámetros de la URL
+        const urlParams = new URLSearchParams(window.location.search);
+        
+        // Mostrar datos del formulario
+        document.getElementById('display-usuario').textContent = urlParams.get('usuario') || 'Usuario';
+        
+        // Generar información de sesión
+        const now = new Date();
+        document.getElementById('display-ultimo-acceso').textContent = now.toLocaleString('es-ES');
+        
+        // Información del dispositivo (simulada)
+        const dispositivos = ['Chrome - Windows', 'Safari - MacOS', 'Firefox - Linux', 'Edge - Windows'];
+        const ubicaciones = ['La Paz, Bolivia', 'Santa Cruz, Bolivia', 'Cochabamba, Bolivia', 'Sucre, Bolivia'];
+        
+        document.getElementById('display-dispositivo').textContent = dispositivos[Math.floor(Math.random() * dispositivos.length)];
+        document.getElementById('display-ubicacion').textContent = ubicaciones[Math.floor(Math.random() * ubicaciones.length)];
+    </script>
+</body>
+</html>

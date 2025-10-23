@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reserva Confirmada - Restaurante Gourmet</title>
+    <link rel="stylesheet" href="3.css">
+    <style>
+        .confirmation-container {
+            text-align: center;
+            padding: 40px;
+        }
+        
+        .success-icon {
+            font-size: 4em;
+            color: #e67e22;
+            margin-bottom: 20px;
+        }
+        
+        .reservation-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 25px 0;
+            text-align: left;
+        }
+        
+        .reservation-header {
+            background: #e67e22;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin: -25px -25px 20px -25px;
+        }
+        
+        .detail-item {
+            margin: 10px 0;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .special-offers {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+        
+        .offer-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .instructions {
+            background: #fff8e1;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .btn-back {
+            background-color: #27ae60;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 6px;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <div class="confirmation-container">
+            <div class="success-icon">🎊</div>
+            <h2>¡Reserva Confirmada!</h2>
+            <p>Tu mesa está lista. ¡Te esperamos!</p>
+            
+            <div class="reservation-card">
+                <div class="reservation-header">
+                    <h3>📋 Reserva #R-<span id="reserva-number"></span></h3>
+                </div>
+                
+                <div class="detail-item"><strong>Nombre:</strong> <span id="display-nombre"></span></div>
+                <div class="detail-item"><strong>Fecha:</strong> <span id="display-fecha"></span></div>
+                <div class="detail-item"><strong>Hora:</strong> <span id="display-hora"></span></div>
+                <div class="detail-item"><strong>Personas:</strong> <span id="display-personas"></span></div>
+                <div class="detail-item"><strong>Ubicación:</strong> <span id="display-ubicacion"></span></div>
+                <div class="detail-item"><strong>Teléfono:</strong> <span id="display-telefono"></span></div>
+                <div class="detail-item"><strong>Comentarios:</strong> <span id="display-comentarios"></span></div>
+            </div>
+            
+            <div class="instructions">
+                <h3>📌 Instrucciones importantes:</h3>
+                <p>• Por favor llega 10 minutos antes de tu reserva</p>
+                <p>• Tu mesa estará reservada por 15 minutos después de la hora acordada</p>
+                <p>• Para cancelaciones, contáctanos con 2 horas de anticipación</p>
+            </div>
+            
+            <h3>🎁 Ofertas especiales para tu visita:</h3>
+            <div class="special-offers">
+                <div class="offer-card">
+                    <h4>🍷 Vino de la casa</h4>
+                    <p>50% de descuento en botella de vino</p>
+                </div>
+                <div class="offer-card">
+                    <h4>🍰 Postre gratis</h4>
+                    <p>Con consumo mayor a $100</p>
+                </div>
+                <div class="offer-card">
+                    <h4>👥 Grupo especial</h4>
+                    <p>10% descuento para 6+ personas</p>
+                </div>
+            </div>
+            
+            <p><strong>📍 Dirección: Av. Gourmet 123, Centro</strong></p>
+            <p><strong>📞 Teléfono: (555) 123-4567</strong></p>
+            
+            <a href="3.html" class="btn-back">Hacer otra reserva</a>
+        </div>
+    </div>
+
+    <script>
+        // Obtener parámetros de la URL
+        const urlParams = new URLSearchParams(window.location.search);
+        
+        // Mostrar datos del formulario
+        document.getElementById('display-nombre').textContent = urlParams.get('nombre') || 'No especificado';
+        document.getElementById('display-fecha').textContent = urlParams.get('fecha') || 'No especificado';
+        document.getElementById('display-hora').textContent = urlParams.get('hora') || 'No especificado';
+        document.getElementById('display-personas').textContent = urlParams.get('personas') || 'No especificado';
+        document.getElementById('display-ubicacion').textContent = urlParams.get('ubicacion') || 'No especificado';
+        document.getElementById('display-telefono').textContent = urlParams.get('telefono') || 'No especificado';
+        document.getElementById('display-comentarios').textContent = urlParams.get('comentarios') || 'Ninguno';
+        
+        // Generar número de reserva aleatorio
+        document.getElementById('reserva-number').textContent = Math.floor(1000 + Math.random() * 9000);
+    </script>
+</body>
+</html>

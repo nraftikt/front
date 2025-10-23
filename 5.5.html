@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gracias por tu Opinión - Hospital</title>
+    <link rel="stylesheet" href="5.css">
+    <style>
+        .confirmation-container {
+            text-align: center;
+            padding: 40px;
+        }
+        
+        .success-icon {
+            font-size: 4em;
+            color: #9b59b6;
+            margin-bottom: 20px;
+        }
+        
+        .thank-you-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+        
+        .survey-results {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+        
+        .result-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .satisfaction-badge {
+            display: inline-block;
+            padding: 8px 15px;
+            border-radius: 20px;
+            color: white;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        .improvement-areas {
+            background: #e8f4f8;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .btn-back {
+            background-color: #3498db;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 6px;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <div class="confirmation-container">
+            <div class="success-icon">💝</div>
+            <h2>¡Gracias por tu Opinión!</h2>
+            <p>Tu feedback nos ayuda a mejorar cada día</p>
+            
+            <div class="thank-you-card">
+                <h3>📊 Resumen de tu encuesta</h3>
+                <div class="detail-item"><strong>Paciente:</strong> <span id="display-nombre"></span></div>
+                <div class="detail-item"><strong>Departamento:</strong> <span id="display-departamento"></span></div>
+                <div class="detail-item"><strong>Satisfacción:</strong> <span id="display-satisfaccion" class="satisfaction-badge"></span></div>
+                <div class="detail-item"><strong>Recomendación:</strong> <span id="display-recomendacion"></span></div>
+                <div class="detail-item"><strong>Comentarios:</strong> <span id="display-comentarios"></span></div>
+            </div>
+            
+            <h3>📈 Tu impacto en nuestra mejora:</h3>
+            <div class="survey-results">
+                <div class="result-card">
+                    <h4>👥 Encuestas hoy</h4>
+                    <p style="font-size: 2em; color: #3498db;">47</p>
+                </div>
+                <div class="result-card">
+                    <h4>⭐ Puntuación promedio</h4>
+                    <p style="font-size: 2em; color: #f39c12;">4.2/5</p>
+                </div>
+                <div class="result-card">
+                    <h4>📝 Mejoras implementadas</h4>
+                    <p style="font-size: 2em; color: #2ecc71;">28</p>
+                </div>
+            </div>
+            
+            <div class="improvement-areas">
+                <h3>🔍 Áreas que estamos mejorando:</h3>
+                <p>• Tiempos de espera en consultas</p>
+                <p>• Comunicación con pacientes</p>
+                <p>• Instalaciones más cómodas</p>
+                <p>• Procesos administrativos</p>
+            </div>
+            
+            <p><strong>🎁 Como agradecimiento, recibirás prioridad en tu próxima cita</strong></p>
+            <p><strong>📞 Si necesitas ayuda inmediata: (555) 987-6543</strong></p>
+            
+            <a href="encuesta.html" class="btn-back">Enviar otra encuesta</a>
+        </div>
+    </div>
+
+    <script>
+        // Obtener parámetros de la URL
+        const urlParams = new URLSearchParams(window.location.search);
+        
+        // Mostrar datos del formulario
+        document.getElementById('display-nombre').textContent = urlParams.get('nombre') || 'No especificado';
+        document.getElementById('display-departamento').textContent = urlParams.get('departamento') || 'No especificado';
+        document.getElementById('display-comentarios').textContent = urlParams.get('comentarios') || 'No hay comentarios';
+        document.getElementById('display-recomendacion').textContent = urlParams.get('recomendacion') || 'No especificado';
+        
+        // Procesar nivel de satisfacción
+        const satisfaccion = urlParams.get('satisfaccion');
+        const badge = document.getElementById('display-satisfaccion');
+        
+        switch(satisfaccion) {
+            case 'muy-satisfecho':
+                badge.textContent = 'Muy Satisfecho';
+                badge.style.backgroundColor = '#2ecc71';
+                break;
+            case 'satisfecho':
+                badge.textContent = 'Satisfecho';
+                badge.style.backgroundColor = '#3498db';
+                break;
+            case 'regular':
+                badge.textContent = 'Regular';
+                badge.style.backgroundColor = '#f39c12';
+                break;
+            case 'insatisfecho':
+                badge.textContent = 'Insatisfecho';
+                badge.style.backgroundColor = '#e74c3c';
+                break;
+            default:
+                badge.textContent = 'No especificado';
+                badge.style.backgroundColor = '#95a5a6';
+        }
+        
+        // Procesar recomendación
+        const recomendacion = urlParams.get('recomendacion');
+        const displayRecomendacion = document.getElementById('display-recomendacion');
+        
+        switch(recomendacion) {
+            case 'si':
+                displayRecomendacion.textContent = 'Sí, definitivamente';
+                break;
+            case 'probable':
+                displayRecomendacion.textContent = 'Probablemente';
+                break;
+            case 'no-seguro':
+                displayRecomendacion.textContent = 'No estoy seguro';
+                break;
+            case 'no':
+                displayRecomendacion.textContent = 'Probablemente no';
+                break;
+            default:
+                displayRecomendacion.textContent = 'No especificado';
+        }
+    </script>
+</body>
+</html>
